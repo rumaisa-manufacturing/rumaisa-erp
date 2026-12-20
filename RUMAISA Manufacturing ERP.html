@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RUMAISA Manufacturing ERP</title>
+<meta name="claude:search" content="A small ERP for a clothing manufacturer. Log in, create production orders, track ready stock, design-wise costing, supplier payments and ledger, reports with CSV export, notifications, settings and user accounts. Green, clean dashboard look, similar to a business admin panel.">
+<style>
+:root{--green:#173b32;--cream:#f4f0e7;--ink:#20332c;--muted:#718078;--line:#e4e9e4;--bg:#f6f8f6;--card:#fff;--soft:#e9efeb;--tot:#edf4ef;--navh:#eaf1ec;--warnbg:#fff7df;--warnt:#765719;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--green:#7fc8a9;--ink:#e3ece7;--muted:#97a79e;--line:#2b3b34;--bg:#101815;--card:#17221d;--soft:#233029;--tot:#1d2c25;--navh:#223029;--warnbg:#3a3220;--warnt:#e9d595;color-scheme:dark}}
+:root[data-theme="dark"]{--green:#7fc8a9;--ink:#e3ece7;--muted:#97a79e;--line:#2b3b34;--bg:#101815;--card:#17221d;--soft:#233029;--tot:#1d2c25;--navh:#223029;--warnbg:#3a3220;--warnt:#e9d595;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;font:14px Inter,system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--green);color:var(--bg);font-weight:650}
+button.secondary{background:var(--soft);color:var(--green)}button.danger{background:#a43e3e;color:#fff}button.small{padding:6px 9px;font-size:12px}.hidden{display:none!important}
+header{height:62px;background:#173b32;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#173b32;z-index:10}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:2px}.logo{width:36px;height:36px;border-radius:10px;background:#f4f0e7;color:#173b32;display:grid;place-items:center;font-size:21px}
+.hr{display:flex;align-items:center;gap:8px}.hr button{background:#31594b;color:#fff}
+.layout{display:flex;min-height:calc(100vh - 62px)}aside{width:220px;background:var(--card);border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:4px}
+aside .nav{width:100%;text-align:left;background:transparent;color:var(--muted);padding:11px 12px}aside .nav.active,aside .nav:hover{background:var(--navh);color:var(--green)}aside .bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+main{padding:24px;width:100%;max-width:1300px;margin:auto}.pagehead{margin-bottom:16px}h1{font-size:24px;margin:0;color:var(--green)}h2{font-size:16px;margin:0 0 12px}p.sub{color:var(--muted);margin:5px 0 0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.panel+.panel{margin-top:14px}
+.metric{font-size:23px;font-weight:800;color:var(--green);margin:6px 0 2px}.muted{color:var(--muted);font-size:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:700;color:var(--muted)}
+input,select{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:var(--card);color:var(--ink)}
+table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-size:11px;text-transform:uppercase}
+.tw{overflow-x:auto}.actions{display:flex;gap:8px;flex-wrap:wrap}.empty{padding:22px;text-align:center;color:var(--muted)}.pill{border-radius:20px;padding:3px 8px;background:var(--soft);color:var(--green);font-size:11px;font-weight:700}
+.note{background:var(--warnbg);color:var(--warnt);padding:12px;border-radius:10px;margin-bottom:10px;font-size:13px}
+.lw{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#173b32,#315e4d)}.login{background:var(--card);border-radius:18px;padding:26px;width:min(400px,100%)}.login .field{margin:12px 0}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:20px;background:#173b32;color:#fff;padding:12px 16px;border-radius:10px;z-index:20}
+@media(max-width:850px){.layout{display:block}aside{width:100%;flex-direction:row;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}aside .nav{white-space:nowrap;width:auto;font-size:12px}aside .bottom{margin:0;border:0;padding:0;display:flex}main{padding:14px}.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:500px){.fg{grid-template-columns:1fr}.metric{font-size:18px}.hr span{display:none}}
+</style>
+</head>
+<body>
+<div id="loginScreen" class="lw"><div class="login">
+<div class="brand" style="color:var(--green)"><div class="logo" style="background:#173b32;color:#f4f0e7">R</div>RUMAISA</div>
+<h1 style="color:var(--green);margin:14px 0 4px">Welcome back</h1><p class="sub">Sign in to your manufacturing workspace.</p>
+<div class="field"><label>Username</label><input id="lu" value="admin" autocomplete="username"></div>
+<div class="field"><label>Password</label><input id="lp" type="password" placeholder="Enter password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"></div>
+<button style="width:100%" onclick="login()">Login</button>
+<p class="muted" style="margin-top:14px">First login: username <b>admin</b>, password <b>Rumaisa@123</b>. Change it from Account after login.</p>
+<p id="le" style="color:#c25050"></p></div></div>
+<div id="app" class="hidden">
+<header><div class="brand"><div class="logo">R</div><div id="brandName">RUMAISA</div></div><div class="hr"><span id="who"></span><button onclick="toggleTheme()">◐</button><button onclick="logout()">Logout</button></div></header>
+<div class="layout"><aside id="side"></aside><main id="content"></main></div></div>
+<div id="toast" class="toast hidden"></div>
+<script>
+const KEY='rumaisa_erp_v2',PAGES=[['dashboard','▦ Dashboard'],['production','✂ Production Orders'],['stock','▣ Ready Stock'],['costing','◫ Costing'],['ledger','₹ Payments & Ledger'],['reports','▤ Reports'],['notifications','♧ Notifications'],['settings','⚙ Settings'],['account','◉ Account & Users']];
+const ALL=PAGES.map(p=>p[0]);
+function fresh(){return{users:[{username:'admin',password:'Rumaisa@123',name:'Owner',role:'Admin',permissions:ALL}],orders:[],stock:[],payments:[],settings:{brand:'RUMAISA',notifications:true,files:true}}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));return d&&d.users?d:fresh()}catch(e){return fresh()}}
+let db=load(),cur=null,page='dashboard';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Could not save data in this browser')}}
+const $=id=>document.getElementById(id);
+const money=n=>'Rs. '+Number(n||0).toLocaleString('en-PK',{maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(s){const t=$('toast');t.textContent=s;t.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hidden'),2300)}
+function toggleTheme(){const r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'}
+function login(){const u=$('lu').value.trim(),p=$('lp').value,f=db.users.find(x=>x.username===u&&x.password===p);if(!f){$('le').textContent='Incorrect username or password.';return}
+cur=f;$('le').textContent='';$('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');$('who').textContent=f.name+' ('+f.role+')';$('brandName').textContent=db.settings.brand;
+$('side').innerHTML=PAGES.filter(p=>allowed(p[0])).map(p=>`<button class="nav" data-page="${p[0]}" onclick="showPage('${p[0]}')">${p[1]}</button>`).join('');showPage('dashboard')}
+function logout(){cur=null;$('app').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('lp').value=''}
+function allowed(p){return cur&&(cur.role==='Admin'||cur.permissions.includes(p))}
+function showPage(p){if(!allowed(p)){toast('You do not have access to this section.');return}page=p;document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===p));({dashboard,production,stock,costing,ledger,reports,notifications,settings,account})[p]()}
+function shell(t,s,b){$('content').innerHTML=`<div class="pagehead"><h1>${t}</h1><p class="sub">${s}</p></div>${b}`}
+const total=o=>['stitching','accessories','packing','other'].reduce((a,k)=>a+Number(o[k]||0),0);
+const sum=(a,f)=>a.reduce((x,y)=>x+Number(f(y)||0),0);
+const due=()=>sum(db.payments,p=>Math.max(0,p.bill-p.paid));
+function dashboard(){const ready=sum(db.stock,s=>s.qty);
+shell('Dashboard','Manufacturing overview and business snapshot',`<div class="cards">
+<div class="card"><div class="muted">Production Orders</div><div class="metric">${db.orders.length}</div></div>
+<div class="card"><div class="muted">Total Production Quantity</div><div class="metric">${sum(db.orders,o=>o.qty)}</div></div>
+<div class="card"><div class="muted">Ready Stock</div><div class="metric">${ready}</div></div>
+<div class="card"><div class="muted">Manufacturing Cost</div><div class="metric" style="font-size:18px">${money(sum(db.orders,total))}</div></div></div>
+<div class="grid2"><div class="panel"><h2>Payment Overview</h2><p>Paid: <b>${money(sum(db.payments,p=>p.paid))}</b></p><p>Outstanding: <b>${money(due())}</b></p><button class="secondary" onclick="showPage('ledger')">Open ledger</button></div>
+<div class="panel"><h2>Recent Orders</h2>${db.orders.slice(-5).reverse().map(o=>`<p><b>${esc(o.name)}</b> · ${esc(o.code)}<br><span class="muted">${o.qty} dresses · ${money(total(o))}</span></p>`).join('')||'<div class="empty">No production orders yet.</div>'}</div></div>`)}
+function production(){shell('Production Orders','Create and track the manufacturing cost of each design',`<div class="panel"><h2>New Production Order</h2><form id="pf" class="fg">
+<div class="field"><label>Design Name *</label><input name="name" required placeholder="e.g. Floral Maxi"></div>
+<div class="field"><label>Design Code *</label><input name="code" required placeholder="e.g. RM-101"></div>
+<div class="field"><label>Production Quantity *</label><input name="qty" type="number" min="1" required></div>
+<div class="field"><label>Stitching Cost (PKR)</label><input name="stitching" type="number" min="0" value="0"></div>
+<div class="field"><label>Accessories Cost (PKR)</label><input name="accessories" type="number" min="0" value="0"></div>
+<div class="field"><label>Packing Cost (PKR)</label><input name="packing" type="number" min="0" value="0"></div>
+<div class="field"><label>Other Expenses (PKR)</label><input name="other" type="number" min="0" value="0"></div>
+<div class="field full"><button>Save Production Order</button></div></form></div>
+<div class="panel"><h2>Production History</h2><div class="tw"><table><thead><tr><th>ID</th><th>Design</th><th>Qty</th><th>Total</th><th>Per Dress</th><th>Status</th><th></th></tr></thead><tbody>${db.orders.map(o=>`<tr><td>${esc(o.id)}</td><td><b>${esc(o.name)}</b><br><span class="muted">${esc(o.code)}</span></td><td>${o.qty}</td><td>${money(total(o))}</td><td>${money(total(o)/o.qty)}</td><td><select onchange="setStatus('${o.id}',this.value)">${['Pending','In Progress','Completed'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="small danger" onclick="delOrder('${o.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No orders saved yet.</td></tr>'}</tbody></table></div></div>`);
+$('pf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);db.orders.push({id:'RM-'+String(Date.now()).slice(-7),name:f.get('name').trim(),code:f.get('code').trim(),qty:+f.get('qty'),stitching:+f.get('stitching'),accessories:+f.get('accessories'),packing:+f.get('packing'),other:+f.get('other'),status:'Pending'});save();toast('Production order saved');production()}}
+function setStatus(id,v){const o=db.orders.find(x=>x.id===id);if(o){o.status=v;save();toast('Status updated')}}
+function delOrder(id){if(confirm('Delete this production order?')){db.orders=db.orders.filter(x=>x.id!==id);db.stock=db.stock.filter(s=>s.orderId!==id);save();production()}}
+function stock(){shell('Ready Stock','Record finished dresses after production',`<div class="panel"><h2>Add Ready Dresses</h2><form id="sf" class="fg"><div class="field"><label>Design *</label><select name="order" required><option value="">Select design</option>${db.orders.map(o=>`<option value="${esc(o.id)}">${esc(o.name)} (${esc(o.code)})</option>`).join('')}</select></div><div class="field"><label>Ready Quantity *</label><input name="qty" type="number" min="1" required></div><div class="field full"><button ${db.orders.length?'':'disabled'}>Add to Ready Stock</button></div></form></div>
+<div class="panel"><h2>Ready Stock Register</h2><div class="tw"><table><thead><tr><th>Design</th><th>Code</th><th>Ready</th><th></th></tr></thead><tbody>${db.stock.map((s,i)=>`<tr><td>${esc(s.name)}</td><td>${esc(s.code)}</td><td>${s.qty}</td><td><button class="small danger" onclick="delStock(${i})">Delete</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">No ready stock yet.</td></tr>'}</tbody></table></div></div>`);
+$('sf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),o=db.orders.find(x=>x.id===f.get('order'));if(!o)return;const q=+f.get('qty'),ex=db.stock.find(s=>s.orderId===o.id);if(ex)ex.qty+=q;else db.stock.push({orderId:o.id,name:o.name,code:o.code,qty:q});save();toast('Ready stock updated');stock()}}
+function delStock(i){if(confirm('Remove this stock entry?')){db.stock.splice(i,1);save();stock()}}
+function costing(){shell('Design-wise Costing','Calculated automatically from production orders',`<div class="panel"><div class="tw"><table><thead><tr><th>Design</th><th>Qty</th><th>Stitching</th><th>Accessories</th><th>Packing</th><th>Other</th><th>Total</th><th>Per Dress</th></tr></thead><tbody>${db.orders.map(o=>`<tr><td><b>${esc(o.name)}</b><br><span class="muted">${esc(o.code)}</span></td><td>${o.qty}</td><td>${money(o.stitching)}</td><td>${money(o.accessories)}</td><td>${money(o.packing)}</td><td>${money(o.other)}</td><td><b>${money(total(o))}</b></td><td><b>${money(total(o)/o.qty)}</b></td></tr>`).join('')||'<tr><td colspan="8" class="empty">Add a production order to see costing.</td></tr>'}</tbody></table></div></div>`)}
+function ledger(){shell('Payments & Ledger','Record supplier or worker bills and payments',`<div class="panel"><h2>New Bill / Payment</h2><form id="lf" class="fg"><div class="field"><label>Supplier / Worker *</label><input name="name" required placeholder="e.g. Ahmed Stitching"></div>
+<div class="field"><label>Work Type</label><select name="type"><option>Stitching Master</option><option>Accessories Supplier</option><option>Packing Supplier</option><option>Other</option></select></div>
+<div class="field"><label>Total Bill (PKR) *</label><input name="bill" type="number" min="0" required></div><div class="field"><label>Amount Paid (PKR)</label><input name="paid" type="number" min="0" value="0"></div>
+<div class="field"><label>Method</label><select name="method"><option>Cash</option><option>Bank Transfer</option><option>JazzCash</option><option>EasyPaisa</option><option>Other</option></select></div>
+<div class="field"><label>Related Design (optional)</label><select name="order"><option value="">Not linked</option>${db.orders.map(o=>`<option value="${esc(o.id)}">${esc(o.name)} (${esc(o.code)})</option>`).join('')}</select></div>
+<div class="field full"><button>Save Ledger Entry</button></div></form></div>
+<div class="panel"><h2>Ledger History</h2><div class="tw"><table><thead><tr><th>Name</th><th>Work</th><th>Bill</th><th>Paid</th><th>Remaining</th><th>Method</th><th></th></tr></thead><tbody>${db.payments.map((p,i)=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.type)}</td><td>${money(p.bill)}</td><td>${money(p.paid)}</td><td><b>${money(p.bill-p.paid)}</b></td><td>${esc(p.method)}</td><td><button class="small secondary" onclick="payMore(${i})">Add payment</button> <button class="small danger" onclick="delPay(${i})">×</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No payment entries yet.</td></tr>'}</tbody></table></div></div>`);
+$('lf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),bill=+f.get('bill'),paid=+f.get('paid');if(paid>bill){alert('Paid amount cannot be greater than the bill.');return}db.payments.push({name:f.get('name').trim(),type:f.get('type'),bill,paid,method:f.get('method'),order:f.get('order'),date:new Date().toISOString()});save();toast('Ledger entry saved');ledger()}}
+function payMore(i){const p=db.payments[i],v=Number(prompt('Remaining '+money(p.bill-p.paid)+'. Enter payment amount (PKR):'));if(!v||v<0)return;if(p.paid+v>p.bill){alert('Payment exceeds the remaining balance.');return}p.paid+=v;save();ledger()}
+function delPay(i){if(confirm('Delete this ledger entry?')){db.payments.splice(i,1);save();ledger()}}
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+function csv(){const r=[['Design','Code','Qty','Stitching','Accessories','Packing','Other','Total','Per Dress','Status']];db.orders.forEach(o=>r.push([o.name,o.code,o.qty,o.stitching,o.accessories,o.packing,o.other,total(o),(total(o)/o.qty).toFixed(2),o.status]));r.push([],['Supplier','Work','Bill','Paid','Remaining','Method']);db.payments.forEach(p=>r.push([p.name,p.type,p.bill,p.paid,p.bill-p.paid,p.method]));
+dl('rumaisa-report.csv',r.map(x=>x.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}
+function reports(){shell('Reports','Manufacturing and payment summary',`<div class="cards"><div class="card"><div class="muted">Total Orders</div><div class="metric">${db.orders.length}</div></div><div class="card"><div class="muted">Produced Qty</div><div class="metric">${sum(db.orders,o=>o.qty)}</div></div><div class="card"><div class="muted">Manufacturing Cost</div><div class="metric" style="font-size:18px">${money(sum(db.orders,total))}</div></div><div class="card"><div class="muted">Ready Stock</div><div class="metric">${sum(db.stock,s=>s.qty)}</div></div></div>
+<div class="panel"><h2>Payment Summary</h2><p>Total paid: <b>${money(sum(db.payments,p=>p.paid))}</b></p><p>Total outstanding: <b>${money(due())}</b></p>${db.settings.files?'<div class="actions"><button onclick="csv()">Download Excel-compatible CSV</button><button class="secondary" onclick="dl(\'rumaisa-backup.json\',JSON.stringify(db),\'application/json\')">Backup data (JSON)</button></div>':'<p class="muted">File downloads are hidden in Settings.</p>'}</div>`)}
+function notifications(){const n=[];if(db.settings.notifications){db.orders.filter(o=>o.status!=='Completed').forEach(o=>n.push(`Order ${esc(o.name)} (${esc(o.code)}) is ${o.status.toLowerCase()}.`));db.payments.filter(p=>p.bill>p.paid).forEach(p=>n.push(`${esc(p.name)} has ${money(p.bill-p.paid)} outstanding.`))}
+shell('Notifications','Pending work and payments that need attention',`<div class="panel"><label style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><input style="width:auto" type="checkbox" ${db.settings.notifications?'checked':''} onchange="db.settings.notifications=this.checked;save();notifications()"> Enable notifications</label>${n.map(x=>`<div class="note">${x}</div>`).join('')||'<div class="empty">Nothing needs attention.</div>'}</div>`)}
+function settings(){shell('Settings','Configure workspace and optional features',`<div class="panel"><h2>Company Settings</h2><div class="field"><label>Company Name</label><input id="bs" value="${esc(db.settings.brand)}"></div><div class="field" style="margin-top:12px"><label>Currency</label><input value="PKR – Pakistani Rupees" disabled></div><button style="margin-top:14px" onclick="db.settings.brand=$('bs').value.trim()||'RUMAISA';$('brandName').textContent=db.settings.brand;save();toast('Settings saved')">Save Settings</button></div>
+<div class="panel"><h2>Optional Features</h2><label style="display:flex;gap:8px;align-items:center"><input style="width:auto" type="checkbox" ${db.settings.files?'checked':''} onchange="db.settings.files=this.checked;save();toast('Updated')"> Show file download options in Reports</label></div>
+<div class="panel"><h2>Danger Zone</h2><p class="muted">Deletes all orders, stock and payments. Users are kept.</p><button class="danger" onclick="if(confirm('Erase all business data?')){db.orders=[];db.stock=[];db.payments=[];save();toast('Data erased')}">Erase business data</button></div>`)}
+function account(){const adm=cur.role==='Admin';shell('Account & Users','Manage your password and team access',`<div class="panel"><h2>Change Password</h2><form id="cp" class="fg"><div class="field"><label>Current password</label><input name="o" type="password" required></div><div class="field"><label>New password (min 6)</label><input name="n" type="password" minlength="6" required></div><div class="field full"><button>Update Password</button></div></form></div>
+${adm?`<div class="panel"><h2>Add User</h2><form id="uf" class="fg"><div class="field"><label>Full name</label><input name="name" required></div><div class="field"><label>Username</label><input name="u" required></div><div class="field"><label>Password</label><input name="p" type="password" minlength="6" required></div><div class="field"><label>Role</label><select name="r"><option>Staff</option><option>Admin</option></select></div><div class="field full"><label>Access (Staff only)</label><div class="actions">${PAGES.map(p=>`<label style="display:flex;gap:5px;align-items:center;font-weight:500"><input style="width:auto" type="checkbox" name="perm" value="${p[0]}" ${['dashboard','production','stock'].includes(p[0])?'checked':''}>${p[1].slice(2)}</label>`).join('')}</div></div><div class="field full"><button>Create User</button></div></form></div>
+<div class="panel"><h2>Users</h2><div class="tw"><table><thead><tr><th>Name</th><th>Username</th><th>Role</th><th></th></tr></thead><tbody>${db.users.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.username)}</td><td><span class="pill">${u.role}</span></td><td>${u.username==='admin'?'':`<button class="small danger" onclick="delUser('${esc(u.username)}')">Delete</button>`}</td></tr>`).join('')}</tbody></table></div></div>`:''}`);
+$('cp').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('o')!==cur.password){alert('Current password is wrong.');return}cur.password=f.get('n');save();e.target.reset();toast('Password updated')};
+if(adm)$('uf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),u=f.get('u').trim();if(db.users.some(x=>x.username===u)){alert('Username already exists.');return}const r=f.get('r');db.users.push({username:u,password:f.get('p'),name:f.get('name').trim(),role:r,permissions:r==='Admin'?ALL:f.getAll('perm')});save();toast('User created');account()}}
+function delUser(u){if(confirm('Delete user '+u+'?')){db.users=db.users.filter(x=>x.username!==u);save();account()}}
+</script>
+</body>
+</html>
